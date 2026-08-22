@@ -106,33 +106,34 @@ From creating courses and uploading lectures to tracking progress, taking quizze
         │   MongoDB   │ │ Cloudinary  │ │ JWT Auth    │
         │  Database   │ │ Media Store │ │  Security   │
         └─────────────┘ └─────────────┘ └─────────────┘
-```
-## 🏗️ Folder Structure
+## 📁 Project Structure
+
+```text
 Online_Learning_Management_System/
 │
-├── 🖥️ client/                     # Frontend
+├── client/
+│   ├── public/
 │   ├── src/
-│   │   ├── api/                   # Axios configuration
-│   │   ├── app/                   # Redux store
-│   │   ├── features/              # Redux slices
+│   │   ├── api/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── features/
 │   │   │   ├── auth/
 │   │   │   ├── course/
 │   │   │   ├── enrollment/
 │   │   │   ├── progress/
 │   │   │   └── quiz/
-│   │   ├── components/            # Reusable UI components
 │   │   ├── pages/
+│   │   │   ├── admin/
 │   │   │   ├── auth/
-│   │   │   ├── public/
-│   │   │   ├── student/
 │   │   │   ├── instructor/
-│   │   │   └── admin/
+│   │   │   ├── public/
+│   │   │   └── student/
 │   │   ├── App.jsx
 │   │   └── main.jsx
-│   │
 │   └── package.json
 │
-├── ⚙️ server/                     # Backend
+├── server/
 │   ├── config/
 │   ├── controllers/
 │   ├── middleware/
@@ -142,4 +143,4 @@ Online_Learning_Management_System/
 │   ├── server.js
 │   └── package.json
 │
-└── 📄 README.md
+└── README.md
