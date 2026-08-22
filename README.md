@@ -1,126 +1,145 @@
-# Online Learning Platform
+# 🎓 Online Learning Management System
 
-A full-stack Learning Management System built with React, Node.js, Express, MongoDB, JWT authentication, role-based access control, course management, quizzes, progress tracking, certificates, and Cloudinary-based media upload.
+> **Learn. Teach. Grow. 🚀**
 
-## Features
+A modern, full-stack **Learning Management System (LMS)** built to provide a seamless learning experience for **Students, Instructors, and Administrators**.
 
-- User authentication and authorization
-- Student, Instructor, and Admin dashboards
-- Course creation and management
-- Lecture/video upload using Cloudinary
-- Course enrollment system
-- Quiz creation and submission
-- Student progress tracking
-- Certificate generation and verification
-- Secure backend with JWT, rate limiting, sanitization, and error handling
+From creating courses and uploading lectures to tracking progress, taking quizzes, and earning certificates — everything is managed in one platform.
 
-## Tech Stack
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Website-success?style=for-the-badge)](https://online-learning-management-system-6j68.onrender.com/)
 
-### Frontend
-React, Vite, Redux Toolkit, Tailwind CSS, Axios
+---
 
-### Backend
-Node.js, Express.js, MongoDB, Mongoose, JWT, Bcrypt, Cloudinary, Multer
+## 🌐 Live Demo
 
-### Security
-Role-based access control, Helmet, Rate Limiting, MongoDB sanitization, XSS protection
+🚀 **Explore the application here:**
 
-## Project Structure
+👉 [**Online Learning Management System**](https://online-learning-management-system-6j68.onrender.com/)
 
-```text
-on/
-├── server/                         ← Backend
+> ⚠️ The application is hosted on Render's free tier, so the server may take a few seconds to wake up on the first request.
+
+---
+
+## ✨ Features
+
+### 🔐 Authentication & Security
+
+- 🔑 Secure user authentication using JWT
+- 🔒 Password hashing with Bcrypt
+- 🛡️ Protected routes
+- 👥 Role-Based Access Control
+- 🚦 Rate limiting and security middleware
+- 🧹 MongoDB sanitization and XSS protection
+
+### 🎓 Student Features
+
+- 📚 Browse available courses
+- 📝 Enroll in courses
+- ▶️ Watch lectures and video content
+- 📊 Track learning progress
+- 🧠 Attempt quizzes
+- 🏆 Earn certificates
+- 🔎 Verify certificates
+- 👤 Manage profile
+
+### 👨‍🏫 Instructor Features
+
+- ➕ Create and manage courses
+- ✏️ Edit course details
+- 🎥 Upload lectures and videos
+- 🧠 Create quizzes
+- 👨‍🎓 View enrolled students
+- 📈 Track student performance
+
+### 🛠️ Admin Features
+
+- 📊 Admin dashboard
+- 👥 Manage users
+- 📚 Manage courses
+- 📈 View platform analytics
+- 🔐 Control user roles and permissions
+
+---
+
+## 🧰 Tech Stack
+
+| Category | Technologies |
+|----------|-------------|
+| 🎨 Frontend | React, Vite, Redux Toolkit |
+| 🎨 Styling | Tailwind CSS |
+| 🌐 API Requests | Axios |
+| ⚙️ Backend | Node.js, Express.js |
+| 🗄️ Database | MongoDB, Mongoose |
+| 🔐 Authentication | JWT, Bcrypt |
+| ☁️ Media Storage | Cloudinary |
+| 📁 File Uploads | Multer |
+| 🛡️ Security | Helmet, Rate Limiting, MongoDB Sanitization, XSS Protection |
+
+---
+
+## 🏗️ System Architecture
+
+```
+                    ┌─────────────────────┐
+                    │      👨‍💻 USER        │
+                    │ Student / Instructor│
+                    │       / Admin       │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   ⚛️ React Client   │
+                    │ Redux + TailwindCSS │
+                    └──────────┬──────────┘
+                               │
+                          REST API
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │  🚀 Node.js Server  │
+                    │     Express.js      │
+                    └──────────┬──────────┘
+                               │
+                ┌──────────────┼──────────────┐
+                ▼              ▼              ▼
+        ┌─────────────┐ ┌─────────────┐ ┌─────────────┐
+        │   MongoDB   │ │ Cloudinary  │ │ JWT Auth    │
+        │  Database   │ │ Media Store │ │  Security   │
+        └─────────────┘ └─────────────┘ └─────────────┘
+```
+## 🏗️ Folder Structure
+Online_Learning_Management_System/
+│
+├── 🖥️ client/                     # Frontend
+│   ├── src/
+│   │   ├── api/                   # Axios configuration
+│   │   ├── app/                   # Redux store
+│   │   ├── features/              # Redux slices
+│   │   │   ├── auth/
+│   │   │   ├── course/
+│   │   │   ├── enrollment/
+│   │   │   ├── progress/
+│   │   │   └── quiz/
+│   │   ├── components/            # Reusable UI components
+│   │   ├── pages/
+│   │   │   ├── auth/
+│   │   │   ├── public/
+│   │   │   ├── student/
+│   │   │   ├── instructor/
+│   │   │   └── admin/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   └── package.json
+│
+├── ⚙️ server/                     # Backend
 │   ├── config/
-│   │   ├── db.js                   ← MongoDB connection
-│   │   └── cloudinary.js           ← Cloudinary config
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Course.js
-│   │   ├── Lecture.js
-│   │   ├── Enrollment.js
-│   │   ├── Quiz.js
-│   │   ├── QuizAttempt.js
-│   │   ├── Progress.js
-│   │   └── Certificate.js
 │   ├── controllers/
-│   │   ├── auth.controller.js
-│   │   ├── course.controller.js
-│   │   ├── lecture.controller.js
-│   │   ├── enrollment.controller.js
-│   │   ├── quiz.controller.js
-│   │   ├── progress.controller.js
-│   │   ├── certificate.controller.js
-│   │   └── admin.controller.js
-│   ├── routes/
-│   │   ├── auth.routes.js
-│   │   ├── course.routes.js
-│   │   ├── lecture.routes.js
-│   │   ├── enrollment.routes.js
-│   │   ├── quiz.routes.js
-│   │   ├── progress.routes.js
-│   │   └── admin.routes.js
 │   ├── middleware/
-│   │   ├── auth.middleware.js      ← JWT verify
-│   │   ├── role.middleware.js      ← RBAC
-│   │   └── upload.middleware.js    ← Multer + Cloudinary
+│   ├── models/
+│   ├── routes/
 │   ├── utils/
-│   │   ├── generateToken.js
-│   │   ├── sendEmail.js
-│   │   └── generateCertificate.js
-│   ├── .env
 │   ├── server.js
 │   └── package.json
 │
-└── client/                         ← Frontend
-    ├── public/
-    ├── src/
-    │   ├── api/
-    │   │   └── axios.js            ← Axios instance + interceptors
-    │   ├── app/
-    │   │   └── store.js            ← Redux store
-    │   ├── features/
-    │   │   ├── auth/
-    │   │   │   ├── authSlice.js
-    │   │   │   └── authAPI.js
-    │   │   ├── course/
-    │   │   │   ├── courseSlice.js
-    │   │   │   └── courseAPI.js
-    │   │   └── progress/
-    │   │       └── progressSlice.js
-    │   ├── pages/
-    │   │   ├── auth/
-    │   │   │   ├── Login.jsx
-    │   │   │   ├── Register.jsx
-    │   │   │   └── ForgotPassword.jsx
-    │   │   ├── student/
-    │   │   │   ├── Home.jsx
-    │   │   │   ├── CourseCatalog.jsx
-    │   │   │   ├── CourseDetail.jsx
-    │   │   │   ├── VideoPlayer.jsx
-    │   │   │   ├── QuizPage.jsx
-    │   │   │   ├── MyLearning.jsx
-    │   │   │   └── Certificate.jsx
-    │   │   ├── instructor/
-    │   │   │   ├── Dashboard.jsx
-    │   │   │   ├── CreateCourse.jsx
-    │   │   │   ├── EditCourse.jsx
-    │   │   │   ├── UploadLecture.jsx
-    │   │   │   ├── AddQuiz.jsx
-    │   │   │   └── StudentReports.jsx
-    │   │   └── admin/
-    │   │       ├── Dashboard.jsx
-    │   │       ├── ManageUsers.jsx
-    │   │       ├── ManageCourses.jsx
-    │   │       └── Analytics.jsx
-    │   ├── components/
-    │   │   ├── Navbar.jsx
-    │   │   ├── CourseCard.jsx
-    │   │   ├── VideoPlayer.jsx
-    │   │   ├── ProgressBar.jsx
-    │   │   ├── QuizCard.jsx
-    │   │   ├── ProtectedRoute.jsx
-    │   │   └── RoleRoute.jsx
-    │   ├── App.jsx
-    │   └── main.jsx
-    ├── tailwind.config.js
-    └── package.json
+└── 📄 README.md
